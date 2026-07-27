@@ -1,4 +1,6 @@
 import os
+import ast
+import shlex
 import subprocess
 import hashlib
 
@@ -10,9 +12,9 @@ query = "SELECT * FROM users WHERE username='" + username + "'"
 
 os.system(username)
 
-subprocess.call(username, shell=True)
+subprocess.call(shlex.split(username), shell=False)
 
-eval(input("Enter expression: "))
+ast.literal_eval(input("Enter expression: "))
 
 hash = hashlib.md5(b"password").hexdigest()
 
