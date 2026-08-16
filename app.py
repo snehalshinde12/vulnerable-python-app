@@ -1,8 +1,9 @@
 import os
+import ast
 import subprocess
 import hashlib
 
-password = "admin123"
+password = os.environ.get('APP_PASSWORD', '')
 
 username = input("Username: ")
 
@@ -12,7 +13,7 @@ os.system(username)
 
 subprocess.call(username, shell=True)
 
-eval(input("Enter expression: "))
+ast.literal_eval(input("Enter expression: "))
 
 hash = hashlib.md5(b"password").hexdigest()
 
